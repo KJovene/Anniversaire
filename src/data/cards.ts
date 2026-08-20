@@ -59,6 +59,36 @@ export const CARDS: Activity[] = [
   },
 ];
 
+export interface Gift {
+  id: string;
+  category: string;
+  label: string;
+  href: string;
+}
+
+function interleaveGifts(activities: Activity[]): Gift[] {
+  const maxLinks = Math.max(...activities.map((a) => a.links.length));
+  const gifts: Gift[] = [];
+
+  for (let i = 0; i < maxLinks; i++) {
+    for (const activity of activities) {
+      const link = activity.links[i];
+      if (link) {
+        gifts.push({
+          id: `${activity.id}-${i}`,
+          category: activity.title,
+          label: link.label,
+          href: link.href,
+        });
+      }
+    }
+  }
+
+  return gifts;
+}
+
+export const GIFTS: Gift[] = interleaveGifts(CARDS);
+
 export const DODGE_LABELS: string[] = [
   "Rien ne me plaît",
   "Tu es sûre ?",
