@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Karla", Helvetica, sans-serif;
+
+  --color-bg: oklch(0.975 0.012 250);
+  --color-ink: oklch(0.33 0.045 250);
+  --color-ink-strong: oklch(0.30 0.06 250);
+  --color-ink-soft: oklch(0.47 0.03 250);
+  --color-blue: oklch(0.52 0.10 250);
+  --color-blue-mid: oklch(0.58 0.09 250);
+  --color-border: oklch(0.86 0.04 250);
+  --color-border-soft: oklch(0.90 0.03 250);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .bg-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23a8c2e0'%3E%3Ccircle cx='35' cy='27' r='5.2'/%3E%3Ccircle cx='27.4' cy='32.5' r='5.2'/%3E%3Ccircle cx='30.3' cy='41.5' r='5.2'/%3E%3Ccircle cx='39.7' cy='41.5' r='5.2'/%3E%3Ccircle cx='42.6' cy='32.5' r='5.2'/%3E%3C/g%3E%3Ccircle cx='35' cy='35' r='3' fill='%23d8b98a'/%3E%3Cg fill='%23b9cfe6'%3E%3Ccircle cx='105' cy='97' r='4.4'/%3E%3Ccircle cx='98.6' cy='101.6' r='4.4'/%3E%3Ccircle cx='101.1' cy='109.2' r='4.4'/%3E%3Ccircle cx='108.9' cy='109.2' r='4.4'/%3E%3Ccircle cx='111.4' cy='101.6' r='4.4'/%3E%3C/g%3E%3Ccircle cx='105' cy='105' r='2.6' fill='%23d8b98a'/%3E%3Cg fill='%23c9dcee'%3E%3Ccircle cx='105' cy='30' r='3'/%3E%3Ccircle cx='30' cy='105' r='3'/%3E%3Ccircle cx='70' cy='70' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.55;
+  }
+
+  .bg-veil {
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 42%,
+      oklch(0.99 0.006 250 / 0.94) 0%,
+      oklch(0.99 0.006 250 / 0.55) 55%,
+      transparent 100%
+    );
+  }
+
+  .card {
+    background: oklch(1 0 0 / 0.86);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 10px 30px -18px oklch(0.45 0.09 250 / 0.45);
+    transition:
+      transform 0.28s cubic-bezier(0.34, 1.3, 0.64, 1),
+      box-shadow 0.28s ease,
+      border-color 0.28s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 44px -22px oklch(0.45 0.09 250 / 0.55);
+      border-color: oklch(0.7 0.08 250);
+    }
+  }
+
+  .links-panel {
+    background: oklch(1 0 0 / 0.88);
+    box-shadow: 0 14px 34px -22px oklch(0.45 0.09 250 / 0.5);
+  }
+
+  .link-row {
+    background: oklch(0.985 0.008 250);
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-row:hover {
+      background: oklch(0.95 0.025 250);
+      border-color: oklch(0.74 0.07 250);
+      transform: translateX(4px);
+    }
+  }
+
+  .dodge-wrap {
+    transition:
+      left 0.4s cubic-bezier(0.34, 1.36, 0.64, 1),
+      top 0.4s cubic-bezier(0.34, 1.36, 0.64, 1);
+  }
+
+  .dodge-btn {
+    background: oklch(1 0 0 / 0.9);
+    box-shadow: 0 12px 28px -18px oklch(0.45 0.09 250 / 0.6);
+  }
+
+  .back-btn {
+    background: oklch(1 0 0 / 0.86);
+    box-shadow: 0 10px 24px -16px oklch(0.45 0.09 250 / 0.4);
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back-btn:hover {
+      background: oklch(1 0 0 / 0.98);
+      border-color: oklch(0.7 0.08 250);
+      color: oklch(0.34 0.08 250);
+      transform: translateY(-2px);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.5s ease both;
+  }
+  .animate-fade-up-cards {
+    animation: fadeUp 0.6s ease both;
+  }
+  .animate-fade-up-detail {
+    animation: fadeUp 0.45s ease both;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
